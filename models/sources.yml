@@ -1,0 +1,8 @@
+version: 2
+
+sources:
+  - name: Data
+    schema: public
+    tables:
+      - name: gor
+      - name: pbo_recette
