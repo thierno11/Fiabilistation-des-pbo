@@ -1,0 +1,12 @@
+version: 2
+
+models:
+  - name: pbo_recette_model
+    columns: 
+      - name: plaque_pbo
+        data_tests:
+          - not_null
+          - unique
+      
+
+

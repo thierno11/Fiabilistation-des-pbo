@@ -7,3 +7,10 @@ models:
         data_tests:
           - unique
           - not_null
+  
+  - name: gor_not_sonis
+    columns:
+      - name: pbo
+        data_tests:
+          - not_null
+          - unique
