@@ -1,0 +1,9 @@
+version: 2
+
+models:
+  - name: pbo_gor_model
+    columns:
+      - name: plaque_pbo
+        data_tests:
+          - unique
+          - not_null
