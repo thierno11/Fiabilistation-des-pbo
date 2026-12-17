@@ -1,0 +1,18 @@
+version: 2
+
+models:
+  - name: non_recette_all
+    columns:
+    
+      - name: id
+        data_tests:
+          - not_null
+
+      - name: id_node
+        data_tests:
+          - not_null
+          - unique
+
+      - name: nodename_corrige
+        data_tests:
+          - not_null
