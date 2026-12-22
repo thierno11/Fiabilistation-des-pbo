@@ -9,7 +9,8 @@ WITH pbo_non_recette1 AS (
         "NODENAME_CORRIGE",
         "STATUT PBO",
         "DATE DE RECETTE"
-    FROM {{ ref('non_recette') }}
+    FROM {{ ref('non_recette') }} 
+    WHERE NOT ("NODENAME_CORRIGE"  ~ '_EXT$')
 ),
 
 pbo_non_recette2 AS (
@@ -22,6 +23,7 @@ pbo_non_recette2 AS (
         "STATUT PBO",
         "DATE DE RECETTE"
     FROM {{ ref('non_recette1') }}
+    WHERE NOT ("NODENAME_CORRIGE"  ~ '_EXT$')
 ),
 
 pbo_non_recette AS (
@@ -36,9 +38,10 @@ SELECT
     "ID" AS id,
     "ID_NODE" AS id_node,
     "LOCATION" AS location,
-    "NODENAME" AS nodename,
-    "NODENAME_CORRIGE" AS nodename_corrige,
+    TRIM("NODENAME") AS nodename,
+    TRIM("NODENAME_CORRIGE") AS pbo,
     "STATUT PBO" AS statut_pbo,
     "DATE DE RECETTE" AS date_recette
 
-FROM pbo_non_recette
+FROM pbo_non_recette 
+WHERE NOT( "NODENAME_CORRIGE" ~ '_EXT$')

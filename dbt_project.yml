@@ -22,6 +22,18 @@ clean-targets:         # directories to be removed by `dbt clean`
   - "dbt_packages"
 
 
+
+vars:
+  regex_meb: '^[A-Z0-9]{3}_[A-Z0-9]+_MEB[1-9][0-9]*(?:[-/]A?[1-9][0-9]*)+(?:_FICTIF)?$'
+  regex_cp: '^[A-Z0-9]{3}_[A-Z0-9]+_CP[1-9][0-9]*[AB]?(?:-[1-9][0-9]*[AB]?)?$'
+  # regex_cp: '^[A-Z0-9]+_[A-Z0-9]+_CP[1-9][0-9]*[A-B]?(?:-[1-9][0-9]*[A-B]?)?$'
+  # regex_pbo: '^[A-Z0-9]+_[A-Z0-9]+_PBO[1-9][0-9]*(-[1-9][0-9]*)?$'
+  regex_pbo: '^[A-Z0-9]{3}_[A-Z0-9]+_PBO[1-9][0-9]*(-[1-9][0-9]*)?$'
+  # regex_t: '^[A-Z0-9]+_[A-Z0-9]+_T[1-4].*$'
+
+  regex_t: '^[A-Z0-9]+_[A-Z0-9]+_T[1-9][0-9]*M[1-9][0-9]*P[1-9][0-9]*$'
+
+
 # Configuring models
 # Full documentation: https://docs.getdbt.com/docs/configuring-models
 
